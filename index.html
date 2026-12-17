@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="MY TRADING JOURNAL - Suivi personnel de trading">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>MY TRADING JOURNAL</title>
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">MY TRADING</div><h1>JOURNAL<span>.</span></h1></div><div class="live">● LOCAL</div></header>
+<main id="app">
+<section id="home" class="page active">
+  <div class="welcome"><div><p class="muted">TON ESPACE DE PERFORMANCE</p><h2>Bonjour, trader 👋</h2></div><div class="avatar">MJ</div></div>
+  <div class="balance-card"><p>Solde du compte</p><h2 id="balance">$0.00</h2><div class="balance-foot"><span>Capital initial</span><strong id="initialLabel">$0.00</strong></div></div>
+  <div class="stats">
+    <article><span>Profit / perte</span><strong id="net">$0.00</strong></article>
+    <article><span>Taux de réussite</span><strong id="winrate">0%</strong></article>
+    <article><span>Trades réalisés</span><strong id="count">0</strong></article>
+    <article><span>Gagnants / perdants</span><strong id="winslosses">0 / 0</strong></article>
+  </div>
+  <div class="section-head"><h3>Derniers trades</h3><button class="text-btn" data-go="history">Tout voir</button></div>
+  <div id="recent" class="trade-list empty">Aucun trade enregistré pour le moment.</div>
+  <div class="section-head"><h3>Paramètres du compte</h3></div>
+  <div class="panel"><label>Capital initial (USD)<input id="initialCapital" type="number" min="0" step="0.01" placeholder="Ex. 100"></label><button id="saveCapital" class="primary">Enregistrer le capital</button></div>
+</section>
+<section id="new" class="page">
+  <p class="muted">TON JOURNAL, TON DISCIPLINE</p><h2>Nouveau trade</h2>
+  <form id="tradeForm" class="panel form-grid">
+    <label>Date<input name="date" type="date" required></label>
+    <label>Actif<input name="asset" placeholder="Ex. Volatility 75" required></label>
+    <label>Direction<select name="direction"><option>BUY</option><option>SELL</option></select></label>
+    <label>Prix d'entrée<input name="entry" type="number" step="any" placeholder="0"></label>
+    <label>Stop Loss<input name="sl" type="number" step="any" placeholder="0"></label>
+    <label>Take Profit<input name="tp" type="number" step="any" placeholder="0"></label>
+    <label>Risque (%)<input name="risk" type="number" step="0.01" min="0" placeholder="1"></label>
+    <label>Résultat<select name="result"><option value="win">Gagnant</option><option value="loss">Perdant</option><option value="breakeven">Break-even</option></select></label>
+    <label>Profit / perte (USD)<input name="pnl" type="number" step="0.01" required placeholder="Ex. 5 ou -3"></label>
+    <label>État émotionnel<select name="emotion"><option>Calme</option><option>Confiant</option><option>Stressé</option><option>Impatient</option><option>Fatigué</option><option>Autre</option></select></label>
+    <label>Respect du plan<select name="plan"><option>Oui</option><option>Non</option><option>Partiellement</option></select></label>
+    <label class="full">Observations / leçons<textarea name="notes" rows="3" placeholder="Ce que j'ai appris sur ce trade..."></textarea></label>
+    <button class="primary full" type="submit">Enregistrer le trade</button>
+  </form>
+</section>
+<section id="history" class="page">
+  <p class="muted">SUIVI ET ANALYSE</p><h2>Historique</h2>
+  <div class="filters"><button class="filter active" data-filter="all">Tous</button><button class="filter" data-filter="win">Gagnants</button><button class="filter" data-filter="loss">Pertes</button></div>
+  <div id="historyList" class="trade-list empty">Aucun trade enregistré.</div>
+  <div class="panel export-panel"><div><h3>Exporter ton journal</h3><p class="muted">Télécharge tes trades au format CSV, compatible avec Excel.</p></div><button id="export" class="secondary">Exporter CSV</button></div>
+  <button id="clearAll" class="danger-outline">Effacer tous les trades</button>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-item active" data-go="home"><span>⌂</span>Accueil</button>
+<button class="nav-item" data-go="new"><span>＋</span>Nouveau trade</button>
+<button class="nav-item" data-go="history"><span>▤</span>Historique</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
